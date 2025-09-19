@@ -4,13 +4,17 @@ using Demo.BusinessLogic.Services.Interfaces;
 using Demo.DataAccess.Data.Context;
 using Demo.DataAccess.Repositories.Departments;
 using Demo.DataAccess.Repositories.Employees;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore; // Add this using directive
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 #region Add services to the container 
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+});
 //builder.Services.AddScoped<ApplicationDbContext>();
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
@@ -24,7 +28,7 @@ builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
 builder.Services.AddScoped<IDepartmentServices, DepartmentServices>(); 
 builder.Services.AddScoped<IEmpolyeeRepository, EmpolyeeRepository>();
 builder.Services.AddAutoMapper(M=>M.AddProfile(new MappingProfiles()));
-
+builder.Services.AddScoped<IEmployeeService, EmployeeService>();
 #endregion
 var app = builder.Build();
 

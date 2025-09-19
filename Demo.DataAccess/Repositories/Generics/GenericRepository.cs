@@ -31,6 +31,20 @@ namespace Demo.DataAccess.Repositories.Generics
                 return _dbContext.Set<TEntity>().Where(T => T.IsDeleted != true).AsNoTracking().ToList();
             }
         }
+
+        //public IEnumerable<TEntity> GetEnumerable()
+        //{
+        //    return _dbContext.Set<TEntity>().Where(T => T.IsDeleted != true).ToList();
+        //}
+
+        //public IQueryable<TEntity> Getueryable()
+        //{
+        //        return _dbContext.Set<TEntity>().Where(T=>T.IsDeleted!=true);
+        //}
+        public IEnumerable<TResult> GetAll<TResult>(System.Linq.Expressions.Expression<Func<TEntity, TResult>> selector)
+        {
+            return _dbContext.Set<TEntity>().Where(E => E.IsDeleted != true).Select(selector);
+        }
         #region Get By Id
 
         public TEntity? GetById(int id)
@@ -62,6 +76,10 @@ namespace Demo.DataAccess.Repositories.Generics
             _dbContext.Remove(entity);
             return _dbContext.SaveChanges();
         }
+
+      
+
+
         #endregion
     }
 }

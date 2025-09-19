@@ -14,8 +14,9 @@ namespace Demo.BusinessLogic.DataTransferObjects.Employees
         public decimal Salary { get; set; }
         public bool IsActive { get; set; }
         public string? Email { get; set; }
+        public string Address { get; set; }
         public string? PhoneNumber { get; set; }
-        public DateOnly HitringDate { get; set; }
+        public DateOnly HiringDate { get; set; }
         public string Gender { get; set; } = null!;
         public string EmployeeType { get; set; } = null!;
         public int CreatedBy { get; set; } // User Id
